@@ -14,6 +14,13 @@ export type MasterclassContent = {
   programa: { hora: string; titulo: string; texto: string }[];
 };
 
+type BeneficioItem = { titulo?: string | null; texto?: string | null };
+type ProgramaItem = {
+  hora?: string | null;
+  titulo?: string | null;
+  texto?: string | null;
+};
+
 const FALLBACK: MasterclassContent = {
   cuando: EVENTO.cuando,
   hora: EVENTO.hora,
@@ -47,13 +54,13 @@ export async function getMasterclass(): Promise<MasterclassContent> {
       ponenteNombre: data.ponenteNombre || FALLBACK.ponenteNombre,
       ponenteDescripcion: data.ponenteDescripcion || FALLBACK.ponenteDescripcion,
       beneficios:
-        data.beneficios?.map((item) => ({
+        data.beneficios?.map((item: BeneficioItem) => ({
           titulo: item.titulo || "",
           texto: item.texto || "",
         })) || FALLBACK.beneficios,
       programaIntro: data.programaIntro || FALLBACK.programaIntro,
       programa:
-        data.programa?.map((item) => ({
+        data.programa?.map((item: ProgramaItem) => ({
           hora: item.hora || "",
           titulo: item.titulo || "",
           texto: item.texto || "",
