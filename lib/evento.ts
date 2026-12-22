@@ -1,12 +1,12 @@
-// Datos de la masterclass. Todo lo que está por confirmar vive aquí:
-// cámbialo en este archivo y se actualiza en toda la página.
+// Datos de la masterclass. Payload los usa como contenido inicial;
+// si el panel no responde, la landing tira de aquí.
 
 export const EVENTO = {
-  fechas: ["[FECHA 1]", "[FECHA 2]", "[FECHA 3]"],
-  cuando: "[FECHAS] · Enero 2027",
-  hora: "[HORA DE INICIO]",
-  duracion: "[DURACIÓN]",
-  lugar: "Nuestra oficina, Logroño",
+  fechas: ["8 de enero"],
+  cuando: "8 de enero",
+  hora: "10.00",
+  duracion: "3h",
+  lugar: "Edificio Circular Universe",
   direccion: "Edificio Circular Universe · Valdegastea 2, Logroño",
   empresasGrupo: ["[EMPRESA 1]", "[EMPRESA 2]"],
   ponente: {
@@ -18,41 +18,41 @@ export const EVENTO = {
 
 export const BENEFICIOS = [
   {
-    titulo: "Qué puede hacer ya la IA por ti",
+    titulo: "Entiéndela por dentro",
     texto:
-      "Las tareas de tu día a día que hoy se pueden automatizar, sin conocimientos técnicos.",
+      "Abrimos la IA y te enseñamos sus tripas, sin tecnicismos. Lo que se entiende deja de imponer.",
   },
   {
-    titulo: "Herramientas para empezar el lunes",
+    titulo: "Descubre lo que ya puede hacer",
     texto:
-      "Ejemplos prácticos que podrás aplicar en tu negocio desde el primer día.",
+      "Capacidades y soluciones que puedes implantar hoy en tu empresa, no dentro de cinco años.",
   },
   {
-    titulo: "Casos reales, sin humo",
+    titulo: "Ponla a trabajar en lo tuyo",
     texto:
-      "Lo que ya funciona en empresas como la tuya, contado por quienes lo implantan.",
+      "Trae una tarea real de tu empresa y la resolvemos juntos. Te vas sabiendo cómo usarla en tu día a día.",
   },
 ];
 
 export const PROGRAMA = [
   {
-    hora: "[HH:MM]",
+    hora: "10.00",
     titulo: "Bienvenida",
     texto: "Nos conocemos y te contamos qué vamos a hacer en la sesión.",
   },
   {
-    hora: "[HH:MM]",
+    hora: "10.00",
     titulo: "La IA, en directo",
     texto:
       "La vemos trabajar con tareas reales de oficina. Pruébala antes de creerte nada.",
   },
   {
-    hora: "[HH:MM]",
+    hora: "10.00",
     titulo: "Tu turno",
     texto: "Eliges una tarea de tu día a día y la pasamos a la IA juntos.",
   },
   {
-    hora: "[HH:MM]",
+    hora: "10.00",
     titulo: "Preguntas y charla",
     texto: "Resolvemos dudas y compartimos contactos entre todos los asistentes.",
   },

@@ -63,8 +63,12 @@ export default function HeroVisual() {
         if (cancelled) return;
 
         setTasks((current) => {
-          const index = current.findLastIndex((task) => task.state === "idle");
-          if (index === -1) return current;
+          const idleIndexes = current
+            .map((task, index) => (task.state === "idle" ? index : -1))
+            .filter((index) => index !== -1);
+          if (idleIndexes.length === 0) return current;
+          const index =
+            idleIndexes[Math.floor(Math.random() * idleIndexes.length)];
           return current.map((task, taskIndex) =>
             taskIndex === index ? { ...task, state: "done" } : task,
           );

@@ -1,31 +1,32 @@
 # Landing · Masterclass de IA (Circular Universe)
 
-Next.js (App Router) + TypeScript. Sin librerías de UI: estilos en `app/globals.css`.
+Next.js (App Router) + TypeScript + Payload CMS.
 
 ## Arrancar
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build && npm start
+cp .env.example .env.local   # rellena PAYLOAD_SECRET
+npm run dev                  # http://localhost:3000
 ```
+
+- Landing: [http://localhost:3001](http://localhost:3001)
+- Panel: [http://localhost:3001/admin](http://localhost:3001/admin)
+
+La primera vez, crea el usuario administrador en `/admin`.
 
 ## Dónde editar
 
 | Qué | Dónde |
 | --- | --- |
-| Fechas, hora, duración, ponente, programa, textos de beneficios | `lib/evento.ts` |
-| Colores y estilos | variables al inicio de `app/globals.css` |
-| Reloj con órbitas | `components/ClockOrbit.tsx` |
+| Fechas, hora, duración, ponente, programa, beneficios | Payload → Landing de la masterclass |
+| Reservas del formulario | Payload → Reservas |
+| Colores y estilos | `app/(frontend)/globals.css` |
 | Formulario | `components/ReservaForm.tsx` |
-| Destino de las reservas | `app/api/reserva/route.ts` (ahora solo valida y hace `console.log`) |
 
-## Pendiente de confirmar
+Si Payload no responde, la landing usa los textos de `lib/evento.ts`.
 
-- Fechas, hora de inicio y duración (`[FECHAS]`, `[HORA DE INICIO]`, `[DURACIÓN]`).
-- Ponente: nombre y cargo ya están en `lib/evento.ts`; la foto está en `public/david-olivan-avatar.jpg`.
-- Empresas del grupo del desplegable.
-- Horas del programa (`[HH:MM]`) y si el programa propuesto es el definitivo.
-- Logo real de Circular Universe (ahora es un texto provisional).
-- Enlace de la política de privacidad.
-- Conectar el formulario a un destino real (email, CRM, hoja de cálculo…).
+## Variables
+
+- `PAYLOAD_SECRET`: clave del panel.
+- `DATABASE_URL`: en local puede ser `file:./payload.db`. En Vercel hace falta Postgres.

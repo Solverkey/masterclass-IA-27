@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getPayloadClient } from "@/lib/payload";
 
 const OBLIGATORIOS = ["nombre", "empresa", "email", "privacidad"];
 
@@ -18,9 +19,27 @@ export async function POST(req: Request) {
     );
   }
 
-  // TODO: aquí conecta el destino real de las reservas
-  // (email, CRM, Google Sheets, base de datos…).
-  console.log("Nueva reserva masterclass IA:", datos);
+  try {
+    const payload = await getPayloadClient();
+    await payload.create({
+      collection: "reservas",
+      data: {
+        nombre: String(datos.nombre),
+        empresa: String(datos.empresa),
+        email: String(datos.email),
+        telefono: datos.telefono ? String(datos.telefono) : undefined,
+        personas: datos.personas ? String(datos.personas) : "1",
+        tarea: datos.tarea ? String(datos.tarea) : undefined,
+        privacidad: true,
+      },
+    });
+  } catch (error) {
+    console.error("No se pudo guardar la reserva en Payload:", error);
+    return NextResponse.json(
+      { ok: false, error: "No se pudo guardar la reserva" },
+      { status: 500 },
+    );
+  }
 
   return NextResponse.json({ ok: true });
 }
