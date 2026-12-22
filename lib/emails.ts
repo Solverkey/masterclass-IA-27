@@ -18,8 +18,16 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
-function notifyAddress() {
-  return process.env.RESEND_NOTIFY_EMAIL || "info@circularuniverse.com";
+const AVISOS_POR_DEFECTO = [
+  "comercial@solverkey.es",
+  "david.olivan@solverkey.es",
+];
+
+function notifyAddresses() {
+  const fromEnv = process.env.RESEND_NOTIFY_EMAIL?.split(",")
+    .map((email) => email.trim())
+    .filter(Boolean);
+  return fromEnv?.length ? fromEnv : AVISOS_POR_DEFECTO;
 }
 
 function layout(title: string, body: string) {
@@ -73,7 +81,7 @@ export async function sendReservaEmails(payload: Payload, reserva: ReservaEmail)
   const duracion = escapeHtml(evento.duracion);
   const lugar = escapeHtml(evento.lugar);
   const direccion = escapeHtml(evento.direccion);
-  const aviso = notifyAddress();
+  const avisos = notifyAddresses();
 
   const confirmacionHtml = layout(
     "Plaza reservada",
@@ -100,13 +108,13 @@ export async function sendReservaEmails(payload: Payload, reserva: ReservaEmail)
   const resultados = await Promise.allSettled([
     payload.sendEmail({
       to: reserva.email,
-      replyTo: aviso,
+      replyTo: avisos[0],
       subject: `Plaza reservada · Masterclass de IA · ${evento.cuando}`,
       html: confirmacionHtml,
       text: `Hola ${reserva.nombre},\n\nTe hemos apuntado a la masterclass de IA.\n\nCuándo: ${evento.cuando}\nHora: ${evento.hora}\nDuración: ${evento.duracion}\nDónde: ${evento.direccion}\n\nSi necesitas cambiar algo, responde a este email.`,
     }),
     payload.sendEmail({
-      to: aviso,
+      to: avisos,
       replyTo: reserva.email,
       subject: `Nueva reserva · ${reserva.nombre} · ${reserva.empresa}`,
       html: avisoHtml,

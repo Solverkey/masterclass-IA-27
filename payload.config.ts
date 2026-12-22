@@ -36,7 +36,7 @@ export default buildConfig({
     ? {
         email: resendAdapter({
           defaultFromAddress:
-            process.env.RESEND_FROM_EMAIL || "beth.t@example.com",
+            process.env.RESEND_FROM_EMAIL || "masterclass@holasoyskai.com",
           defaultFromName: process.env.RESEND_FROM_NAME || "Circular Universe",
           apiKey: process.env.RESEND_API_KEY,
         }),
