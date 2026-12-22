@@ -1,5 +1,6 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
+import { resendAdapter } from "@payloadcms/email-resend";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import path from "path";
 import { buildConfig } from "payload";
@@ -31,6 +32,16 @@ export default buildConfig({
   globals: [Masterclass],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
+  ...(process.env.RESEND_API_KEY
+    ? {
+        email: resendAdapter({
+          defaultFromAddress:
+            process.env.RESEND_FROM_EMAIL || "beth.t@example.com",
+          defaultFromName: process.env.RESEND_FROM_NAME || "Circular Universe",
+          apiKey: process.env.RESEND_API_KEY,
+        }),
+      }
+    : {}),
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },

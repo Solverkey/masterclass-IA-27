@@ -53,22 +53,20 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="info">
-            <div className="infoCell">
-              <span className="infoLabel">Cuándo</span>
-              <span className="infoValue">{contenido.cuando}</span>
-            </div>
-            <div className="infoCell">
-              <span className="infoLabel">Hora</span>
-              <span className="infoValue">{contenido.hora}</span>
-            </div>
-            <div className="infoCell">
-              <span className="infoLabel">Dónde</span>
-              <span className="infoValue">{contenido.lugar}</span>
-            </div>
-            <div className="infoCell">
-              <span className="infoLabel">Duración</span>
-              <span className="infoValue">{contenido.duracion}</span>
+          <div className="infoWrap">
+            <div className="info">
+              <div className="infoCell">
+                <span className="infoLabel">Cuándo</span>
+                <span className="infoValue">{contenido.cuando}</span>
+              </div>
+              <div className="infoCell">
+                <span className="infoLabel">Hora</span>
+                <span className="infoValue">{contenido.hora}</span>
+              </div>
+              <div className="infoCell">
+                <span className="infoLabel">Duración</span>
+                <span className="infoValue">{contenido.duracion}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -87,6 +85,22 @@ export default async function Home() {
                 gratuita y las plazas son limitadas, así que te recomendamos no
                 dejarlo para mañana.
               </p>
+              <div className="reservaMap">
+                <iframe
+                  title="Mapa del Edificio Circular Universe"
+                  src="https://maps.google.com/maps?q=42.461549,-2.475453&z=16&hl=es&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+                <a
+                  className="reservaMapLink"
+                  href="https://www.google.com/maps/search/?api=1&query=Edificio+Circular+Universe+Calle+Valdegastea+2+Logro%C3%B1o"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Cómo llegar
+                </a>
+              </div>
             </div>
             <ReservaForm />
           </div>
@@ -133,7 +147,11 @@ export default async function Home() {
       <footer className="footer">
         <div className="wrap footerInner">
           <Logo className="footerLogo" />
-          <span>{contenido.direccion}</span>
+          <img
+            className="footerLogos"
+            src="/logos-grupo-white.png"
+            alt="IR Soluciones, Spiral, Solverkey y Vecoen"
+          />
           <span>© 2026 Circular Universe</span>
         </div>
       </footer>

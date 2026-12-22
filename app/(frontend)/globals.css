@@ -100,7 +100,7 @@ a:focus-visible,
   flex-wrap: wrap;
   align-items: center;
   gap: 48px;
-  padding: 40px 0 64px;
+  padding: 40px 0 96px;
 }
 
 .heroText {
@@ -547,14 +547,20 @@ h2 {
 }
 
 /* ---------- Franja de datos ---------- */
+.infoWrap {
+  position: relative;
+  z-index: 2;
+  height: 0;
+}
+
 .info {
   position: relative;
-  margin-bottom: -52px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   background: var(--cream);
   border-radius: 20px;
   box-shadow: 0 18px 40px rgba(20, 21, 51, 0.18);
+  transform: translateY(-50%);
 }
 
 .infoCell {
@@ -595,7 +601,7 @@ h2 {
 }
 
 .section--reserva {
-  padding-top: 128px;
+  padding-top: 112px;
   padding-bottom: 40px;
 }
 
@@ -759,7 +765,7 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 48px;
-  align-items: flex-start;
+  align-items: stretch;
 }
 
 .reservaIntro {
@@ -774,6 +780,38 @@ h2 {
   color: #fff;
   font-size: clamp(32px, 3.8vw, 46px);
   line-height: 1.08;
+}
+
+.reservaMap {
+  margin-top: auto;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0e0f24;
+}
+
+.reservaMap iframe {
+  display: block;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 220px;
+  border: 0;
+}
+
+.reservaMapLink {
+  display: block;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.reservaMapLink:hover {
+  color: var(--pink);
 }
 
 .form {
@@ -920,10 +958,17 @@ textarea.input {
   height: 56px;
 }
 
+.footerLogos {
+  display: block;
+  height: 56px;
+  width: auto;
+  max-width: min(100%, 560px);
+}
+
 @media (max-width: 980px) {
   .hero {
     gap: 32px;
-    padding: 24px 0 48px;
+    padding: 24px 0 120px;
   }
 
   .heroText,
@@ -932,7 +977,11 @@ textarea.input {
   }
 
   .info {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section--reserva {
+    padding-top: 140px;
   }
 
   .cards {
@@ -969,7 +1018,7 @@ textarea.input {
 
   .hero {
     gap: 28px;
-    padding: 12px 0 40px;
+    padding: 12px 0 180px;
   }
 
   h1 {
@@ -1006,7 +1055,6 @@ textarea.input {
 
   .info {
     grid-template-columns: 1fr;
-    margin-bottom: -36px;
     border-radius: 16px;
   }
 
@@ -1027,7 +1075,7 @@ textarea.input {
   }
 
   .section--reserva {
-    padding-top: 88px;
+    padding-top: 188px;
     padding-bottom: 28px;
   }
 
@@ -1075,6 +1123,11 @@ textarea.input {
     gap: 22px;
   }
 
+  .reservaMap,
+  .reservaMap iframe {
+    min-height: 200px;
+  }
+
   .form {
     padding: 18px;
     border-radius: 18px;
@@ -1099,6 +1152,11 @@ textarea.input {
 
   .footerLogo {
     height: 48px;
+  }
+
+  .footerLogos {
+    height: 48px;
+    max-width: 100%;
   }
 }
 

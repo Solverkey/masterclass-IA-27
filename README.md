@@ -30,3 +30,9 @@ Si Payload no responde, la landing usa los textos de `lib/evento.ts`.
 
 - `PAYLOAD_SECRET`: clave del panel.
 - `DATABASE_URL`: en local puede ser `file:./payload.db`. En Vercel hace falta Postgres.
+- `RESEND_API_KEY`: clave de [Resend](https://resend.com/api-keys).
+- `RESEND_FROM_EMAIL`: remitente. Tiene que ser un dominio verificado en Resend. En pruebas vale `beth.t@example.com`.
+- `RESEND_FROM_NAME`: nombre del remitente. Por defecto, `Circular Universe`.
+- `RESEND_NOTIFY_EMAIL`: buzón que recibe el aviso de cada inscripción. Por defecto, `info@circularuniverse.com`.
+
+Cuando alguien reserva plaza, se guarda en Payload y Resend envía dos emails: la confirmación a quien se apunta y el aviso interno. En Vercel hay que añadir las mismas variables de Resend.
