@@ -2,10 +2,10 @@
 // si el panel no responde, la landing tira de aquí.
 
 export const EVENTO = {
-  fechas: ["8 de enero"],
-  cuando: "8 de enero",
-  hora: "10.00",
-  duracion: "3h",
+  fechas: ["14 de enero"],
+  cuando: "14 de enero",
+  hora: "12.00",
+  duracion: "2h",
   lugar: "Edificio Circular Universe",
   direccion: "Edificio Circular Universe · Valdegastea 2, Logroño",
   empresasGrupo: ["[EMPRESA 1]", "[EMPRESA 2]"],
