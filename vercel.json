@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "masterclass-ia-27\\.vercel\\.app" }],
+      "destination": "https://regalo.holasoyskai.com/:path*",
+      "permanent": true
+    }
+  ]
+}
