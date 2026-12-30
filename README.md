@@ -20,7 +20,7 @@ La primera vez, crea el usuario administrador en `/admin`.
 | Qué | Dónde |
 | --- | --- |
 | Fechas, hora, duración, ponente, programa, beneficios | Payload → Landing de la masterclass |
-| Reservas del formulario | Payload → Reservas |
+| Reservas del formulario | Llegan por email a comercial y a David |
 | Colores y estilos | `app/(frontend)/globals.css` |
 | Formulario | `components/ReservaForm.tsx` |
 
@@ -35,4 +35,4 @@ Si Payload no responde, la landing usa los textos de `lib/evento.ts`.
 - `RESEND_FROM_NAME`: nombre del remitente. Por defecto, `Circular Universe`.
 - `RESEND_NOTIFY_EMAIL`: buzones que reciben el aviso de cada inscripción, separados por coma. Por defecto, `comercial@solverkey.es` y `david.olivan@solverkey.es`.
 
-Cuando alguien reserva plaza, se guarda en Payload y Resend envía dos emails: la confirmación a quien se apunta y el aviso a comercial y a David Olivan. En Vercel hay que añadir las mismas variables de Resend.
+Cuando alguien reserva plaza, Resend envía un email con los datos a comercial y a David Olivan. La reserva no se guarda en Payload. En Vercel hay que añadir las mismas variables de Resend.

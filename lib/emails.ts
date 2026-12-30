@@ -1,5 +1,4 @@
-import type { Payload } from "payload";
-import { getMasterclass } from "@/lib/masterclass";
+import { EVENTO } from "@/lib/evento";
 
 export type ReservaEmail = {
   nombre: string;
@@ -61,38 +60,24 @@ function layout(title: string, body: string) {
 </html>`;
 }
 
-export async function sendReservaEmails(payload: Payload, reserva: ReservaEmail) {
-  if (!process.env.RESEND_API_KEY) {
-    payload.logger.warn(
-      "RESEND_API_KEY no está configurada: la reserva se guardó, pero no se envió el email.",
-    );
-    return;
+export async function sendReservaEmails(reserva: ReservaEmail) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error("RESEND_API_KEY no está configurada");
   }
 
-  const evento = await getMasterclass();
   const nombre = escapeHtml(reserva.nombre);
   const empresa = escapeHtml(reserva.empresa);
   const email = escapeHtml(reserva.email);
   const telefono = reserva.telefono ? escapeHtml(reserva.telefono) : "—";
   const personas = escapeHtml(reserva.personas);
   const tarea = reserva.tarea ? escapeHtml(reserva.tarea) : "—";
-  const cuando = escapeHtml(evento.cuando);
-  const hora = escapeHtml(evento.hora);
-  const duracion = escapeHtml(evento.duracion);
-  const lugar = escapeHtml(evento.lugar);
-  const direccion = escapeHtml(evento.direccion);
+  const cuando = escapeHtml(EVENTO.cuando);
+  const hora = escapeHtml(EVENTO.hora);
+  const lugar = escapeHtml(EVENTO.lugar);
   const avisos = notifyAddresses();
-
-  const confirmacionHtml = layout(
-    "Plaza reservada",
-    `<p style="margin:0 0 16px;">Hola ${nombre},</p>
-     <p style="margin:0 0 16px;">Te hemos apuntado a la masterclass de IA. Estos son los datos:</p>
-     <p style="margin:0 0 8px;"><strong>Cuándo:</strong> ${cuando}</p>
-     <p style="margin:0 0 8px;"><strong>Hora:</strong> ${hora}</p>
-     <p style="margin:0 0 8px;"><strong>Duración:</strong> ${duracion}</p>
-     <p style="margin:0 0 16px;"><strong>Dónde:</strong> ${direccion}</p>
-     <p style="margin:0;">Si necesitas cambiar algo, responde a este email.</p>`,
-  );
+  const fromEmail = process.env.RESEND_FROM_EMAIL || "masterclass@holasoyskai.com";
+  const fromName = process.env.RESEND_FROM_NAME || "Circular Universe";
 
   const avisoHtml = layout(
     "Nueva inscripción",
@@ -105,29 +90,24 @@ export async function sendReservaEmails(payload: Payload, reserva: ReservaEmail)
      <p style="margin:0;"><strong>Evento:</strong> ${cuando} · ${hora} · ${lugar}</p>`,
   );
 
-  const resultados = await Promise.allSettled([
-    payload.sendEmail({
-      to: reserva.email,
-      replyTo: avisos[0],
-      subject: `Plaza reservada · Masterclass de IA · ${evento.cuando}`,
-      html: confirmacionHtml,
-      text: `Hola ${reserva.nombre},\n\nTe hemos apuntado a la masterclass de IA.\n\nCuándo: ${evento.cuando}\nHora: ${evento.hora}\nDuración: ${evento.duracion}\nDónde: ${evento.direccion}\n\nSi necesitas cambiar algo, responde a este email.`,
-    }),
-    payload.sendEmail({
+  const respuesta = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: `${fromName} <${fromEmail}>`,
       to: avisos,
-      replyTo: reserva.email,
+      reply_to: reserva.email,
       subject: `Nueva reserva · ${reserva.nombre} · ${reserva.empresa}`,
       html: avisoHtml,
-      text: `Nueva inscripción\n\nNombre: ${reserva.nombre}\nEmpresa: ${reserva.empresa}\nEmail: ${reserva.email}\nTeléfono: ${reserva.telefono || "—"}\nPersonas: ${reserva.personas}\nTarea: ${reserva.tarea || "—"}\nEvento: ${evento.cuando} · ${evento.hora} · ${evento.lugar}`,
+      text: `Nueva inscripción\n\nNombre: ${reserva.nombre}\nEmpresa: ${reserva.empresa}\nEmail: ${reserva.email}\nTeléfono: ${reserva.telefono || "—"}\nPersonas: ${reserva.personas}\nTarea: ${reserva.tarea || "—"}\nEvento: ${EVENTO.cuando} · ${EVENTO.hora} · ${EVENTO.lugar}`,
     }),
-  ]);
+  });
 
-  for (const resultado of resultados) {
-    if (resultado.status === "rejected") {
-      payload.logger.error({
-        err: resultado.reason,
-        msg: "No se pudo enviar un email de reserva con Resend",
-      });
-    }
+  if (!respuesta.ok) {
+    const detalle = await respuesta.text();
+    throw new Error(`Resend respondió ${respuesta.status}: ${detalle}`);
   }
 }

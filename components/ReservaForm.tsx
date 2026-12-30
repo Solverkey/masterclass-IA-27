@@ -31,8 +31,8 @@ export default function ReservaForm() {
       <div className="form form--ok" role="status">
         <h3>¡Plaza reservada!</h3>
         <p>
-          Te hemos apuntado. En breve recibirás un email para confirmar tu
-          plaza.
+          Hemos recibido tus datos. El equipo de Circular Universe se pondrá
+          en contacto contigo para confirmar la plaza.
         </p>
       </div>
     );

@@ -81,7 +81,7 @@ export default async function Home() {
                 Reserva tu <span className="hl">plaza</span>
               </h2>
               <p className="lead">
-                Rellena el formulario y te confirmaremos la plaza por email. Es
+                Rellena el formulario y te confirmaremos la plaza. Es
                 gratuita y las plazas son limitadas, así que te recomendamos no
                 dejarlo para mañana.
               </p>

@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { sendReservaEmails } from "@/lib/emails";
-import { getPayloadClient } from "@/lib/payload";
 
 const OBLIGATORIOS = ["nombre", "empresa", "email", "privacidad"];
 
@@ -30,24 +29,11 @@ export async function POST(req: Request) {
   };
 
   try {
-    const payload = await getPayloadClient();
-    await payload.create({
-      collection: "reservas",
-      data: {
-        ...reserva,
-        privacidad: true,
-      },
-    });
-
-    try {
-      await sendReservaEmails(payload, reserva);
-    } catch (error) {
-      console.error("La reserva se guardó, pero falló el envío con Resend:", error);
-    }
+    await sendReservaEmails(reserva);
   } catch (error) {
-    console.error("No se pudo guardar la reserva en Payload:", error);
+    console.error("No se pudo enviar el aviso de reserva:", error);
     return NextResponse.json(
-      { ok: false, error: "No se pudo guardar la reserva" },
+      { ok: false, error: "No se pudo enviar la reserva" },
       { status: 500 },
     );
   }
